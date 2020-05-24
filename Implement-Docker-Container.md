@@ -54,7 +54,7 @@ CMD python ./index.py
 1. Run the image as a container:
    - `docker run -d --name python-app -p 80:5000 my-python-app`
    - The **–name** parameter names the container 
-   - The **-p** parameter maps the host’s port 5000 to the containers port of 5000. 
+   - The **-p** parameter maps the host’s port 80 to the containers port of 5000. 
    - The my-python-app refers to the image to run. 
    - After it starts, you should be able to browse to the container using the dev server's ip. 
 
