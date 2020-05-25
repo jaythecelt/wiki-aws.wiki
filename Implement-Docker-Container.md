@@ -3,7 +3,7 @@
 - https://www.wintellect.com/containerize-python-app-5-minutes/
 - https://docs.docker.com/get-started/part2/
 - https://forums.aws.amazon.com/thread.jspa?threadID=268484
-
+- https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
 
 # Create development server on EC2
 This server is used to develop the docker container and to push it to the repo.
@@ -48,6 +48,11 @@ CMD python ./index.py
   
 > Also be sure to have _requirements.txt_ in the directory that contains the names of the required python libraries.  In this example, the file should contain `flask`.
 
+
+
+
+# Build and run the python app
+
 1. Be sure Docker daemon is running:
    - `sudo service docker start`
 1. Build the container:
@@ -59,11 +64,26 @@ CMD python ./index.py
    - The <tag name> refers to the image to run. 
    - After it starts, you should be able to browse to the container using the dev server's ip. 
 
-
-
-   
+### Docker commands  
 >List containers:           `docker container ls`  
 >Stop a running container:  `docker stop <container-name>`  
 >Remove a container:        `docker rm <container-name>`  
 
+# Push docker image to a Repo
+## Create a repo on AWS ECR
+- Console: Simple enough, create and give it a name 
+- CLI:  
+  - `aws ecr create-repository --repository-name <repo name> --region us-east-1 `  
+  - Output:
+```
+{
+    "repository": {
+        "registryId": "aws_account_id",
+        "repositoryName": "<repo name>",
+        "repositoryArn": "arn:aws:ecr:region:aws_account_id:repository/<repo name>",
+        "createdAt": 1505337806.0,
+        "repositoryUri": "aws_account_id.dkr.ecr.region.amazonaws.com/<repo name>"
+    }
+}
+```  
 
