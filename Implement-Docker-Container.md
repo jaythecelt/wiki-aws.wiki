@@ -4,6 +4,7 @@
 - https://docs.docker.com/get-started/part2/
 - https://forums.aws.amazon.com/thread.jspa?threadID=268484
 - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
+- https://docs.aws.amazon.com/zh_cn/cli/latest/reference/
 
 # Create development server on EC2
 This server is used to develop the docker container and to push it to the repo.
@@ -32,6 +33,12 @@ This server is used to develop the docker container and to push it to the repo.
 1. Install flask:  
    - sudo pip install flask
 
+## Create profile for **AWS CLI** on this server
+1. `aws configure`
+1. Enter the Access Key ID, secret key, region (us-east-1), output format (json)
+1. Also see the [AWS CLI Reference](https://docs.aws.amazon.com/zh_cn/cli/latest/reference/)
+  
+  
 # Containerize a python app
 1. Make a file called `Dockerfile` ... for example:  
 ```
@@ -52,7 +59,7 @@ CMD python ./index.py
 
 
 # Build and run the python app
-
+_Run on EC2 Development Server!_
 1. Be sure Docker daemon is running:
    - `sudo service docker start`
 1. Build the container:
@@ -65,16 +72,19 @@ CMD python ./index.py
    - After it starts, you should be able to browse to the container using the dev server's ip. 
 
 ### Docker commands  
+_Run on EC2 Development Server!_
 >List containers:           `docker container ls`  
 >Stop a running container:  `docker stop <container-name>`  
 >Remove a container:        `docker rm <container-name>`  
 
 # Push docker image to a Repo
+_Run on EC2 Development Server!_
+  
 ## Create a repo on AWS ECR
-- Console: Simple enough, create and give it a name 
-- CLI:  
-  - `aws ecr create-repository --repository-name <repo name> --region us-east-1 `  
-  - Output:
+1. Console: Simple enough, create and give it a name 
+1. CLI:  
+  1. `aws ecr create-repository --repository-name <repo name> --region us-east-1 `  
+  1. Output:
 ```
 {
     "repository": {
@@ -86,4 +96,22 @@ CMD python ./index.py
     }
 }
 ```  
+
+
+## Push the Image
+1. Tag the image w/the repositoryUri from above  
+   1. `docker tag hello-world aws_account_id.dkr.ecr.region.amazonaws.com/<repo name>`
+1. Run the aws ecr get-login-password command. Specify the registry URI you want to authenticate to. 
+   1. `aws ecr get-login-password | docker login --username AWS --password-stdin aws_account_id.dkr.ecr.us-east-1.amazonaws.com
+1. Push the image to Amazon ECR with the repositoryUri value from the earlier step.
+   1. docker push aws_account_id.dkr.ecr.region.amazonaws.com/<repo name>
+
+>To delete the repo from CLI: 
+>`aws ecr delete-repository --repository-name <repo name> --region us-east-1 --force`
+
+
+
+
+
+
 
