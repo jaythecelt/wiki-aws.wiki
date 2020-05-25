@@ -2,6 +2,7 @@
 - https://www.ybrikman.com/writing/2015/11/11/running-docker-aws-ground-up/
 - https://www.wintellect.com/containerize-python-app-5-minutes/
 - https://docs.docker.com/get-started/part2/
+- https://forums.aws.amazon.com/thread.jspa?threadID=268484
 
 
 # Create development server on EC2
