@@ -81,10 +81,9 @@ _Run on EC2 Development Server!_
 _Run on EC2 Development Server!_
   
 ## Create a repo on AWS ECR
-1. Console: Simple enough, create and give it a name 
-1. CLI:  
-  1. `aws ecr create-repository --repository-name <repo name> --region us-east-1 `  
-  1. Output:
+Use the console, or CLI from the dev server: 
+1. `aws ecr create-repository --repository-name <repo name> --region us-east-1 `  
+1. Output:
 ```
 {
     "repository": {
