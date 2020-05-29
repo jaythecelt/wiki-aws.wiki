@@ -1,3 +1,6 @@
+# References
+- https://docs.aws.amazon.com/zh_cn/cli/latest/reference/
+
 # Create development server on EC2
 This server is used to develop the docker container and to push it to the repo.
 
@@ -24,3 +27,11 @@ This server is used to develop the docker container and to push it to the repo.
    1. To set python36 (pip also) as the default: `alternatives --set python /usr/bin/python3.6`  
 1. Install flask:  
    - sudo pip install flask
+
+## Create profile for **AWS CLI** on this server
+1. `aws configure`
+1. Enter the Access Key ID, secret key, region (us-east-1), output format (json)
+1. Also see the [AWS CLI Reference](https://docs.aws.amazon.com/zh_cn/cli/latest/reference/)
+
+
+
