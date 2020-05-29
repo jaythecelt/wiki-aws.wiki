@@ -1,0 +1,26 @@
+# Create development server on EC2
+This server is used to develop the docker container and to push it to the repo.
+
+1. Create a t2.micro server on EC2 with an Amazon Linux image.  
+   1. Name it Docker Dev Server
+   1. Set the security group to allow tcp and ssh traffic
+1. SSH into the server
+1. Install Docker and start it
+```
+[ec2-user]$ sudo yum update -y
+[ec2-user]$ sudo yum install -y docker
+[ec2-user]$ sudo service docker start
+```
+1. Allow ec2-user to run Docker w/o sudo:
+   1. `[ec2-user]$ sudo usermod -a -G docker ec2-user`
+   1. Log out and back in for this to take effect
+1. Info about docker `[ec2-user]$ docker info`
+1. Run the hello-world demo:  
+`[ec2-user]$ docker run -d -p 80:5000 training/webapp:latest python app.py`
+   - You can also use the public ip in the browser.
+1. Need to install python3 on the docker dev linux (Amazon Linux uses *yum* as a package manager)
+   1. sudo `yum install python36 python36-pip`
+   1. `python36`
+   1. To set python36 (pip also) as the default: `alternatives --set python /usr/bin/python3.6`  
+1. Install flask:  
+   - sudo pip install flask
