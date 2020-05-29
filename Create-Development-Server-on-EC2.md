@@ -8,6 +8,11 @@ This server is used to develop the docker container and to push it to the repo.
    1. Name it Docker Dev Server
    1. Set the security group to allow tcp and ssh traffic
 1. SSH into the server
+1. Upgrade pip3
+   `sudo -H pip3 install --upgrade pip`
+1. Install virtualenv
+   `sudo -H pip3 install --upgrade pip`
+
 1. Install Docker and start it
 ```
 [ec2-user]$ sudo yum update -y
