@@ -5,11 +5,43 @@
 - https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html
 
 - https://hackersandslackers.com/pandas-with-aws-lambda
-- https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html#configuration-layers-path
 
 >  
 >Suggest using an EC2 development server  (see page on how to configure)  
 >  
+
+# Create and zip environment
+> https://hackersandslackers.com/pandas-with-aws-lambda
+  
+  
+1. Spinup a dev server and ssh in (see ______)
+1. Create virtualenv:  
+   `virtualenv pandasenv` 
+1. Activate:
+   `source pandasenv/bin/activate`
+1. We're building an environment with the lambda function to upload to AWS Lambda.  We'll also use a Lambda layer for numpy.
+1. `rm __pycache__` 
+1. Download **AMI compatible version of pandas** from https://pypi.org/project/pandas/#files.  **Must use the '*-manylinux1-x86_64.whl' version.**
+   'wget https://files.pythonhosted.org/packages/8e/86/c14387d6813ebadb7bf61b9ad270ffff111c8b587e4d266e07de774e385e/pandas-1.0.4-cp36-cp36m-manylinux1_x86_64.whl'
+1. Unzip the file in the same dir as the lamba_function.py:  
+   `unzip pandas-1.0.4-cp36-cp36m-manylinux1_x86_64.whl`
+1. install s3fs: `pip install s3fs`
+1. Remove whl files, *.dist-info, and __pycache__. 
+   `rm -r *.whl *.dist-info __pycache__`
+1. Prepare new archive: `zip -r organization_etl_lambda_env.zip .`
+1. `deactivate`
+1. Upload file to S3 via aws cli:  
+  `aws s3 cp organization_etl_lambda_env.zip  s3://heudia-amc-dev/lambda/`  
+
+
+
+
+
+
+
+
+
+
 
 # Build and package resources
   
