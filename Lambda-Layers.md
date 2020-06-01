@@ -5,6 +5,7 @@
 - https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html
 
 - https://hackersandslackers.com/pandas-with-aws-lambda
+- https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html#configuration-layers-path
 
 >  
 >Suggest using an EC2 development server  (see page on how to configure)  
