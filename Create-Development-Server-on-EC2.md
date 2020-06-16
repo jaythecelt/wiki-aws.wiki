@@ -29,7 +29,7 @@ This server is used to develop the docker container and to push it to the repo.
 1. Need to install python3 on the docker dev linux (Amazon Linux uses *yum* as a package manager)
    1. sudo `yum install python36 python36-pip`
    1. `python36`
-   1. To set python36 (pip also) as the default: `alternatives --set python /usr/bin/python3.6`  
+   1. To set python36 (pip also) as the default: `update-alternatives --install /usr/bin/python python /usr/bin/python3 10`  
 1. Install flask:  
    - sudo pip install flask
 
