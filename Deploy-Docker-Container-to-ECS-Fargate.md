@@ -26,7 +26,7 @@ Install all the dependencies.
 `pip install -r requirements.txt`  
 
 ## Building and running the web app  
-`mkdir web'  
+`mkdir web`    
 `cd web`  
 Create a file `__init__.py` in ./web:  
 ```
