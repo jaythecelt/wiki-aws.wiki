@@ -13,7 +13,7 @@
 ```
 mkdir fargate-tutorial
 # Make a virtual environment and activate it
-python3-m venv venv
+python3 -m venv venv
 . venv/bin/activate
 ```
 Create requirements.txt with all the dependencies
