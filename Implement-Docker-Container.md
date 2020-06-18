@@ -69,9 +69,9 @@ Use the console, or CLI from the dev server:
 1. Tag the image w/the repositoryUri from above  
    1. `docker tag hello-world aws_account_id.dkr.ecr.region.amazonaws.com/<repo name>`
 1. Run the aws ecr get-login-password command. Specify the registry URI you want to authenticate to. 
-   1. `aws ecr get-login-password | docker login --username AWS --password-stdin aws_account_id.dkr.ecr.us-east-1.amazonaws.com
+   1. `aws ecr get-login-password | docker login --username AWS --password-stdin aws_account_id.dkr.ecr.us-east-1.amazonaws.com`
 1. Push the image to Amazon ECR with the repositoryUri value from the earlier step.
-   1. docker push aws_account_id.dkr.ecr.region.amazonaws.com/<repo name>
+   1. `docker push aws_account_id.dkr.ecr.region.amazonaws.com/<repo name>`
 
 >To delete the repo from CLI: 
 >`aws ecr delete-repository --repository-name <repo name> --region us-east-1 --force`
