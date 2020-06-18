@@ -13,7 +13,36 @@ This server is used to develop the docker container and to push it to the repo.
 1. Install virtualenv
    `sudo -H pip3 install --upgrade pip`
 
-1. Install Docker and start it
+### Upgrade AWS CLI to V2:
+```
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+```
+- Locate the symlink and install paths.
+
+- Use the which command to find the symlink. This shows the path you used with the --bin-dir parameter.
+
+```
+$ which aws
+/usr/local/bin/aws
+```
+Use the ls command to find the directory that the symlink points to. This gives you the path you used with the --install-dir parameter.  
+```
+$ ls -l /usr/local/bin/aws
+lrwxrwxrwx 1 ec2-user ec2-user 49 Oct 22 09:49 /usr/local/bin/aws -> /usr/local/aws-cli/v2/current/bin/aws
+```
+- Delete the two symlinks in the --bin-dir directory. If your user account has write permission to these directories, you don't need to use sudo.
+```
+$ sudo rm /usr/local/bin/aws
+$ sudo rm /usr/local/bin/aws_completer
+```
+- Delete the --install-dir directory. If your user account has write permission to this directory, you don't need to use sudo.
+```
+$ sudo rm -rf /usr/local/aws-cli
+```
+
+### Install Docker and start it
 ```
 [ec2-user]$ sudo yum update -y
 [ec2-user]$ sudo yum install -y docker
