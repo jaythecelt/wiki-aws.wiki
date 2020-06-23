@@ -24,3 +24,8 @@ Selected:
   
 Username: jaythecelt+acme7@gmail.com  
 PW:        yobecip1234  
+
+
+## Call API Gateway
+
+
