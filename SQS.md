@@ -116,3 +116,156 @@ Docs: https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services
   }
 }
 ```
+
+
+# Queue Test
+
+import boto3
+from boto3.dynamodb.conditions import Key, Attr
+import simplejson
+import time
+import os
+
+nextSequenceToken = None
+LogClient = None
+LogStream = None
+LOG_GROUP='AMC-ETL-org-log-group'
+LOG_STREAM_NAME = 'test'
+
+SQS_QUEUE_NAME = "fargate-test-queue.fifo"
+SQS_QUEUE_URL = f"https://sqs.us-east-1.amazonaws.com/350524609701/{SQS_QUEUE_NAME}"
+INITIAL_MESSAGE_WAIT_SECONDS = 20
+SUBSEQUENT_MESSAGE_WAIT_SECONDS = 5
+
+MessageWaitSeconds = INITIAL_MESSAGE_WAIT_SECONDS
+SQSclient =None
+
+eventMessageList = []
+
+def logEvent(msg):
+  global eventMessageList
+
+  timestamp = int(round(time.time() * 1000))
+  e = {'timestamp': timestamp, 'message':msg}
+  eventMessageList.append(e)
+  print(f"Log: {e}")
+
+def logSendEvents():
+  global eventMessageList
+  global nextSequenceToken
+  global LogStream
+  global LogClient
+
+  if LogClient is None:
+    LogClient=session.client(
+        'logs',
+        region_name = 'us-east-1'
+    )
+
+  if LogStream is None:
+    LogStream = f'{round(time.time()*1000)} {LOG_STREAM_NAME}'
+    LogClient.create_log_stream(logGroupName=LOG_GROUP, logStreamName=LogStream)
+    nextSequenceToken = '0'
+
+  response = LogClient.put_log_events(
+      logGroupName=LOG_GROUP,
+      logStreamName=LogStream,
+      sequenceToken= nextSequenceToken,
+      logEvents=eventMessageList
+    )
+
+  nextSequenceToken = response['nextSequenceToken']
+
+
+
+class CsvFile:
+  def __init__(self, fullPath, bucket, filename):
+    self.fullPath = fullPath
+    self.bucket = bucket
+    self.filename = filename
+
+
+
+def getCsvFileFromQueue():
+  global MessageWaitSeconds
+  global SQSclient
+
+  if SQSclient is None:
+    SQSclient = session.client('sqs', region_name='us-east-1')
+
+  # ------------------------------------------- #
+  # Get a message from the queue                #
+  # ------------------------------------------- #
+  resp = SQSclient.receive_message(
+      QueueUrl=SQS_QUEUE_URL,
+      MaxNumberOfMessages=1,
+      WaitTimeSeconds=MessageWaitSeconds
+  )
+  logEvent(f"Got a message: {resp}")
+  MessageWaitSeconds = SUBSEQUENT_MESSAGE_WAIT_SECONDS
+  # ------------------------------------------- #
+  # Validate queue contents and get the message #
+  # ------------------------------------------- #
+  # Check for empty queue...
+  if 'Messages' not in resp.keys():
+    logEvent("No messages left in the queue")
+    return None
+  try:
+    bodyStr = resp['Messages'][0]['Body']
+    print(bodyStr)
+  except (KeyError, IndexError):
+    logEvent("ERROR: Key Error or Index Error in message")
+    return None
+
+  logEvent(f"Message Body from SQS Queue: {bodyStr}")
+
+  msgId = resp['Messages'][0]['MessageId']
+  msgHandle = resp['Messages'][0]['ReceiptHandle']
+  # --------------------------------------------- #
+  # Parse message body to get csv file attributes #
+  # --------------------------------------------- #
+  csvFile = None
+  try:
+    # Iterate through resources array to find the S3 object
+    d = simplejson.loads(bodyStr)
+    for r in d['detail']['resources']:
+      if r['type']=='AWS::S3::Object' :
+        path = r['ARN'].split('arn:aws:s3:::',1)[1]
+        s = path.split('/',1)
+        csvFile = CsvFile(fullPath=path, bucket=s[0], filename=s[1] )
+        break
+  except:
+    logEvent(f"ERROR: Could not parse message Body: {bodyStr}")
+    csvFile = None
+  # -------------------------------------------- #
+  # Delete the SQS Message                       #
+  # -------------------------------------------- #
+  try:
+    resp = SQSclient.delete_message(
+        QueueUrl=SQS_QUEUE_URL,
+        ReceiptHandle=msgHandle
+    )
+  except SQS.Client.exceptions.InvalidIdFormat:
+    logEvent(f"ERROR: InvalidIdFormat exception when deleting message from queue {SQS_QUEUE_URL}. MessageId:{msgId} ReceiptHandle: {ReceiptHandle}")
+  except SQS.Client.exceptions.ReceiptHandleIsInvalid:
+    logEvent(f"ERROR: ReceiptHandleIsInvalid exception when deleting message from queue {SQS_QUEUE_URL}. MessageId:{msgId} ReceiptHandle: {ReceiptHandle}")
+  finally:
+    return csvFile
+                
+
+
+def main():
+  logEvent("Start Test")
+  csvFile = getCsvFileFromQueue()
+  # Typically expect only one message, but process multiples just in case
+  while csvFile is not None:
+    # Do the thing #
+    logEvent(f"Found csvFile: {csvFile.fullPath}  {csvFile.bucket}  {csvFile.filename}")
+    csvFile = getCsvFileFromQueue()
+
+  logEvent("Fargate Test Done.")
+  logSendEvents()
+
+if __name__ == "__main__":
+   main()
+
