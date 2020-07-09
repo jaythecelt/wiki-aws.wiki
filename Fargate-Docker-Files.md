@@ -29,6 +29,7 @@ boto3
 
 
 ### Create the repo
+```
 aws ecr create-repository --repository-name org-etl-ingest-repo --region us-east-1
 
 {
@@ -44,21 +45,25 @@ aws ecr create-repository --repository-name org-etl-ingest-repo --region us-east
         }
     }
 }
-
+```
 ## Example commands
 ### Build the image
+```
 docker build -t org-etl-ingest .
-
+```
 ### Tag the image
+```
 docker tag org-etl-ingest 350524609701.dkr.ecr.us-east-1.amazonaws.com/org-etl-ingest-repo
-
+```
 ### get-login-password
+```
 aws ecr get-login-password | docker login --username AWS --password-stdin 350524609701.dkr.ecr.us-east-1.amazonaws.com
-
+```
 ### Push the image
+```
 docker push 350524609701.dkr.ecr.us-east-1.amazonaws.com/org-etl-ingest-repo
-
-
+```
+```
 Container name:  org-etl-ingest-container
 Image: 350524609701.dkr.ecr.us-east-1.amazonaws.com/org-etl-ingest-repo
 
@@ -68,6 +73,7 @@ Task Execution Role: ecsTaskExecutionRole
 Service name: org-etl-ingest-container-service
 
 Cluster: default
+```
 
 
 
@@ -76,10 +82,11 @@ Cluster: default
 
 
 
+***
 
 
 ## Python  ingest-org-data-source-task.py
-
+```
 import boto3
 import json
 import os
@@ -440,7 +447,7 @@ MODULE_NAME = "ingest-org-data-source-task"
 
 if __name__ == "__main__":
    main()
-
+```
 
 
 
