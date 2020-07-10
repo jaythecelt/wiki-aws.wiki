@@ -447,6 +447,22 @@ MODULE_NAME = "ingest-org-data-source-task"
 
 if __name__ == "__main__":
    main()
+
+
+
+
+
+
+  except Exception as e:
+    logEvent(f'Exception:  {e}')
+    trace = traceback.format_exception(None, e, e.__traceback__)
+    logEvent(f"{trace}")
+
+  finally:
+    logSendEvents()    
+
+
+
 ```
 
 
