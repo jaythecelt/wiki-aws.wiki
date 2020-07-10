@@ -57,7 +57,7 @@ docker tag org-etl-ingest 350524609701.dkr.ecr.us-east-1.amazonaws.com/org-etl-i
 ```
 ### get-login-password
 ```
-aws ecr get-login-password | docker login --username AWS --password-stdin 350524609701.dkr.ecr.us-east-1.amazonaws.com
+docker login -u AWS -p $(aws ecr get-login-password --region us-east-1) 350524609701.dkr.ecr.us-east-1.amazonaws.com
 ```
 ### Push the image
 ```
