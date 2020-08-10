@@ -14,7 +14,7 @@ To build and install Pandas:
 1. `mkdir ~/llayers` if there isn't one already.  This is just a conveinent place for the layers.
 1. `cd llayers`
 1. `mkdir -p <pkg-name>-layer/python`
-1. Install the package into the new dir: `pip3 install <pkg-name> -t <pkg-name>/python
+1. Install the package into the new dir: `pip3 install <pkg-name> -t <pkg-name>-layer/python`
 1. Zip it!
   - `cd <pkg-name>-layer`
   - `zip -r aws-<pkg-name>-layer.zip python`
