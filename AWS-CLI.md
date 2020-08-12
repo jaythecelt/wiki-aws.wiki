@@ -11,5 +11,6 @@
 **To set a profile**: 
 - Linux: `export AWS_PROFILE=user1`  
 - Windows: `setx AWS_PROFILE user1`
+   - To view the profile in power shell: `> $env:AWS_PROFILE`
 
 # DynamoDB
