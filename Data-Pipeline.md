@@ -10,7 +10,7 @@
 Pipeline Name: jhdev-populate-pipeline - Exports data from datasource-etl to S3    
   - Runs template "Export DynamoDB Table to S3"  
 
-Pipeline Name: jhdev-populate-etl - Imports data from s3 to jhdevDatasourceEtl  
+Pipeline Name: jhdev-populate-etl - Imports data from s3 to jhdevDatasourceETL   
   - Runs template "Import DynamoDB backup Data Table from S3"  
 
 
