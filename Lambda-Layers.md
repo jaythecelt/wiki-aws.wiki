@@ -62,11 +62,11 @@ To build and install Pandas:
 
 # Add a Custom Layer to AWS Lambda
 1. Upload file to S3 via aws cli:  
-  `aws s3 cp <zip-file-name>.zip  s3://<bucket>`  ex: `s3://heudia-amc-dev/lambda/`
+  `aws s3 cp <zip-file-name>.zip  s3://<bucket>`  ex: `s3://heudia-amc-dev/lambda/layers`
 1. In the console, go to Lambda->Layers
 1. Create layer button
 1. Add name, upload source
-1. Add the S3 url: `https://heudia-amc-dev.s3.amazonaws.com/lambda/python-Pandas1-0-4.zip`
+1. Add the S3 url: `https://heudia-amc-dev.s3.amazonaws.com/lambda/layers/python-Pandas1-0-4.zip`
 1. Add compatible runtimes
 1. Click `Create`  
 1. Copy the arn ex:`arn:aws:lambda:us-east-1:350524609701:layer:python-pandas-s3fs-layer:1`
