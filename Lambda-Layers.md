@@ -18,7 +18,8 @@ To build and install Pandas:
 1. Zip it!
   - `cd <pkg-name>-layer`
   - `zip -r aws-<pkg-name>-layer.zip python`
-1. Upload file to S3 via aws cli: `aws s3 cp aws-<pkg-name>-layer.zip s3://<bucket-name>/lambda/`
+1. Upload file to S3 via aws cli: `aws s3 cp aws-<pkg-name>-layer.zip s3://heudia-amc-dev.s3.amazonaws.com/lambda/layers/`  
+
 
 
 
