@@ -23,7 +23,8 @@ https://phoenixnap.com/kb/nginx-start-stop-restart
   
 
 ### /etc/nginx/conf.d/default.conf should look like this:
-> ```server {
+> ```
+> server {
 >     listen       80;
 >     server_name  localhost;
 >
