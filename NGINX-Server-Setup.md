@@ -18,8 +18,9 @@ https://phoenixnap.com/kb/nginx-start-stop-restart
    1. `sudo mkdir /var/www/<appname>`
    1. Change root folder in `/etc/nginx/conf.d/default.conf`
 1. Note that a proxy service is not needed.
-1. Edit `/etc/nginx/conf.d/default.conf` to point to `/var/www/<site-name>`
-1. Edit `/etc/nginx/sites-enabled/default` to point to `/var/www/<site-name>`  
+1. Edit `/etc/nginx/conf.d/default.conf` to point to `/var/www/<site-name>` (see example below)
+1. Edit `/etc/nginx/sites-enabled/default` to point to `/var/www/<site-name>`  (see example below)
+1. After updates are done, reload: `sudo systemctl reload nginx`
   
 
 ### /etc/nginx/conf.d/default.conf should look like this:
