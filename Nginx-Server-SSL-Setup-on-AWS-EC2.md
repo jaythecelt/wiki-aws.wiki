@@ -97,7 +97,7 @@ IMPORTANT NOTES:
 https://serversforhackers.com/c/redirect-http-to-https-nginx
 
 ## Fix routes for Angular
-In the .../sites-available/default.conf be sure to have this in the main server block.  Needed to fix routes issue with Angular: 
+In `.../sites-available/default.conf` be sure to have this in the main server block.  Needed to fix routes issue with Angular: 
 ```
     location / {  # This is needed for Angular!
             # First attempt to serve request as file, then
