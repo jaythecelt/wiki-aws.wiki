@@ -48,11 +48,11 @@ Rule #	Type	        Protocol	Port Range	Source	        Allow/Deny
 ```
 **Outbound rules**
 ```
-Rule #	Type	Protocol	Port Range	Destination	Allow/Deny
-100	Custom TCP Rule	TCP (6)	1024-65535	0.0.0.0/0	ALLOW
-101	Custom TCP Rule	TCP (6)	1024-65535	::/0	ALLOW
-*	ALL Traffic	ALL	ALL	::/0	DENY
-*	ALL Traffic	ALL	ALL	0.0.0.0/0	DENY
+Rule #	Type	        Protocol	Port Range	Destination	Allow/Deny
+100	Custom TCP Rule	TCP (6)		1024-65535	0.0.0.0/0	ALLOW
+101	Custom TCP Rule	TCP (6)		1024-65535	::/0		ALLOW
+*	ALL Traffic	ALL		ALL		::/0		DENY
+*	ALL Traffic	ALL		ALL		0.0.0.0/0	DENY
 ```
 
 > **Note**: When the previous security group and network ACL example configurations are used together, all internet users can connect to the website. If the website owner or administrator wants to access other websites from the EC2 instance, then the following configurations must be allowed:
